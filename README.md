@@ -3,17 +3,17 @@
 
   Image policy for this file:
   - No image in this README is generated, searched for, or invented.
-  - Every image slot is marked "pending" until the maintainer supplies the file.
+  - Image slots are marked "pending" until the maintainer supplies the file.
+    Supplied images are used unmodified.
   - README visuals belong in docs/images/. The References Images/ folder is the
     skill's read-only reference set and is not used for README artwork.
 -->
 
-> [!IMPORTANT]
-> **Hero banner pending.** No banner has been supplied yet. When it is, save it as `docs/images/hero-banner.png` (2400 × 800 px recommended) and replace this callout with the image.
+<p align="center">
+  <img src="docs/images/hero-banner.png" alt="Dark Fantasy Skill — Made by Viraj Jaint">
+</p>
 
 <div align="center">
-
-# Dark Fantasy Skill
 
 **Constraint-first AI instructions for dark-fantasy concepts, prompts, and look-faithful subject transfer.**
 
@@ -597,7 +597,6 @@ Remove this note once every slot is filled. No README image is generated, search
 
 | Slot | Expected path | Recommended size | Purpose |
 |---|---|---|---|
-| Hero banner | `docs/images/hero-banner.png` | 2400 × 800 | Project banner |
 | Comparison 1 | `docs/images/showcase/01-look-source.jpg` | 1080 × 1920 | Source look |
 | Comparison 2 | `docs/images/showcase/02-look-transfer.jpg` | 1080 × 1920 | Transferred subject |
 | Gallery 1 | `docs/images/showcase/03-concept-idea.jpg` | 1200 × 1200 | Route 1 concept |
