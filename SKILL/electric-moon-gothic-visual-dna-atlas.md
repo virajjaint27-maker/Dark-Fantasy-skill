@@ -292,6 +292,8 @@ REJECT: [user exclusions] + readable text + watermarks + social UI + flat fill +
 
 **Do not append a list of unrelated visual adjectives.** When a prompt becomes crowded, return to the user idea, one anchor, and the active modules.
 
+After compiling the prompt, pass the exact unedited string to the Closed-Loop Director as `prompt_sent_verbatim`. The same string must be shown to the user after the renderer returns the image; a friendly prompt summary is not an acceptable substitute.
+
 ---
 
 ## 10. Required handoff to the Closed-Loop Director
@@ -309,6 +311,7 @@ ATLAS SELECTION
 - Reference anchors: [3–6 filenames and roles]
 - Keeper Records: [approved records only]
 - Drift to reject: [specific failure modes]
+- Prompt provenance: capture this exact compiled prompt before each render call
 ```
 
-The Closed-Loop Director then owns the candidate comparison, scorecard, mismatch register, repair pass, and final Visual Match Report.
+The Closed-Loop Director then owns the candidate comparison, scorecard, immutable Prompt Receipt, mismatch register, repair pass, and final Visual Match Report.

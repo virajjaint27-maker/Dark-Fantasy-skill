@@ -117,6 +117,8 @@ The director separates **Faithful Transfer** (your photo's character, compositio
 
 It audits user locks, character/prop identity, environment geometry, composition, lighting/palette/materials, atmosphere, technical cleanliness, and—where applicable—cross-shot video continuity. A candidate with text, a watermark, UI, anatomy defects, a wrong aspect ratio, or an explicit-lock failure is rejected even if it looks beautiful.
 
+Every generated option now includes an immutable **Exact Prompt Receipt**: the verbatim positive prompt sent to the renderer, any verbatim negative prompt, input image paths/labels, reference roles, known render controls, and repair lineage. A selected or repaired image keeps its own receipt; the skill never replaces it with a shortened “prompt summary.” Renderer settings that are not exposed are clearly marked as such rather than invented.
+
 The default acceptance bar is a weighted 90/100, with target/reference and visual-profile thresholds set in the render contract. The loop is intentionally bounded to five repair rounds; if the available generator cannot reach the requested fidelity, the skill reports the unresolved mismatch and requests the exact missing control (for example, a clearer character reference or pose image) rather than falsely claiming perfection.
 
 The atlas further separates the reference set into an Electric Moon Gothic core—cobalt nocturne, ritual crimson, wet relic materials, thresholds, monumental witnesses, sacred ruins, and silent ritual—from deliberately optional green/gold, magenta, psychedelic, low-poly, and cosmic-horror modes. It stores only **user-approved** results as Keeper Records and turns rejections into precise repair lessons, so one rejected image never becomes accidental training material for your world.
@@ -381,7 +383,9 @@ Use 37-knight-seated-by-waterfall.png for wet armour and blue waterfall light,
 29-spiral-stone-path-to-red-door.png for the dark focal hierarchy. Build the
 Render Contract first. Generate a candidate, compare it against those references,
 reject any mismatch, repair only the failed areas, and give me the final Visual
-Match Report. Never add readable text, logos, watermarks, or social-media UI.
+Match Report. For every candidate and the selected image, give me the immutable
+Exact Prompt Receipt with the verbatim prompt submitted to the renderer. Never
+add readable text, logos, watermarks, or social-media UI.
 ```
 
 🎬 **A reference-controlled video**
@@ -392,7 +396,8 @@ use the Closed-Loop Visual Match Director in VIDEO_CONTINUITY mode. First verify
 a master portrait keyframe of my character. Then make a five-shot,
 15-second vertical video plan. Keep my character's face, armour, prop hand,
 portal location, blue key direction, red accent, and world geography continuous.
-Audit the start, middle, and end frame of every shot before accepting the sequence.
+Audit the start, middle, and end frame of every shot before accepting the sequence,
+and return an Exact Prompt Receipt for every shot-generation call.
 ```
 
 ## 🗂️ Repository layout
