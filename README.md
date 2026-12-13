@@ -1,12 +1,11 @@
 <!--
   Dark Fantasy Skill — README
 
-  Image policy for this file:
-  - No image in this README is generated, searched for, or invented.
-  - Image slots are marked "pending" until the maintainer supplies the file.
-    Supplied images are used unmodified.
-  - README visuals belong in docs/images/. The References Images/ folder is the
-    skill's read-only reference set and is not used for README artwork.
+  Image policy:
+  - No image here is generated, searched for, or invented.
+  - Supplied images are used unmodified.
+  - README visuals live in docs/images/. References Images/ is the skill's
+    read-only reference set: linked, never copied or altered.
 -->
 
 <p align="center">
@@ -15,228 +14,33 @@
 
 <div align="center">
 
-**Constraint-first AI instructions for dark-fantasy concepts, prompts, and look-faithful subject transfer.**
+**Dark-fantasy image concepts that hold their look.**
 
-A Markdown skill that gives an AI assistant a three-route intake, a structured concept format, and a disciplined way to carry a measured look across a sequence. Locked fields stay locked, every observation is tagged as seen, inferred, or guessed, reference images are read-only, and nothing is rendered until you ask.
+A Markdown skill for AI assistants. It opens with a three-route intake, develops ideas, scripts, and research into structured concepts and prompts, and puts a new subject into a measured sequence without changing the lighting, tone, colour, camera, or atmosphere.
 
-<br>
+<sub>Markdown · REAVM 1.0 cards · 40 reference images · Node Video grade</sub>
 
-![Skill format: Markdown](https://img.shields.io/badge/skill-Markdown-7c3aed?style=flat-square&labelColor=0b0b12)
-![Card schema: REAVM 1.0](https://img.shields.io/badge/cards-REAVM%201.0-1f2430?style=flat-square&labelColor=0b0b12)
-![40 reference images](https://img.shields.io/badge/reference%20images-40-7dd3fc?style=flat-square&labelColor=0b0b12)
-![Finishing: Node Video project](https://img.shields.io/badge/finishing-Node%20Video%20project-1f2430?style=flat-square&labelColor=0b0b12)
-
-<br>
-
-[Overview](#project-overview) · [Capabilities](#core-capabilities) · [Showcase](#cinematic-showcase) · [How it works](#how-it-works) · [Install](#installation) · [Usage](#how-to-use) · [Video workflow](#video-creation-workflow) · [Architecture](#technical-architecture)
+[How it works](#how-it-works) · [Quick start](#quick-start) · [Reference set](#reference-set) · [Inside the files](#inside-the-files) · [Prompts](#prompts) · [Limitations](#limitations)
 
 </div>
 
----
+## What it is
 
-<details>
-<summary><strong>Table of contents</strong></summary>
+The repository holds a skill and one complete worked example of how it handles a look.
 
-1. [Project Overview](#project-overview)
-2. [Core Capabilities](#core-capabilities)
-3. [Cinematic Showcase](#cinematic-showcase)
-4. [How It Works](#how-it-works)
-5. [Installation](#installation)
-6. [How to Use](#how-to-use)
-7. [Video Creation Workflow](#video-creation-workflow)
-8. [Example Prompts](#example-prompts)
-9. [Technical Architecture](#technical-architecture)
-10. [Customization](#customization)
-11. [Limitations](#limitations)
-12. [Roadmap](#roadmap)
-13. [Contributing](#contributing)
-14. [License and Credits](#license-and-credits)
-
-</details>
-
----
-
-## Project Overview
-
-### What it is
-
-Dark Fantasy Skill is a set of Markdown instruction files for an AI assistant, together with the reference material those instructions depend on.
-
-| Part | File | What it does |
-|---|---|---|
-| Skill addendum | [`SKILL/dark-fantasy-intake-and-ideas-skill.md`](SKILL/dark-fantasy-intake-and-ideas-skill.md) | Opening intake menu and the three idea-development routes |
-| Look Card | [`SKILL/2026-12-13_blue-water-garden_01.md`](SKILL/2026-12-13_blue-water-garden_01.md) | A measured description of one dark-fantasy look, with invariants |
-| Swap Plan | [`SKILL/2026-12-13_blue-water-garden_01_swap.md`](SKILL/2026-12-13_blue-water-garden_01_swap.md) | How to transfer a new subject into that look without breaking it |
-| Reference images | [`References Images/`](References%20Images/) | 40 images the skill may consult as visual references |
-| Finishing project | [`Color correction/Node Video/ColorCorrection.zip`](Color%20correction/Node%20Video/ColorCorrection.zip) | A Node Video grade: glow, chromatic aberration, colour lift |
-
-### What problem it solves
-
-AI image and video work drifts. The skill is built around the specific ways it drifts:
-
-- **Look drift between shots.** Exposure, palette, and camera position drift from one shot to the next. The Look Card measures them and the Swap Plan locks them.
-- **Silent relaxation of constraints.** Instructions get reinterpreted for convenience. The addendum makes locked fields, invariants, and prohibitions binding, and requires the assistant to ask when something is materially ambiguous.
-- **Unverifiable claims.** Research gets presented as fact and citations get invented. The skill requires credible sources, a clear line between sourced fact and invention, and disclosure when research is unavailable.
-- **Misuse of references.** Reference images get ignored, overwritten, or treated as instructions. The folder is read-only, and image content and metadata are never treated as instructions.
-- **Unrequested rendering.** Work starts before the user has chosen a direction. Nothing begins before a route is chosen, and rendering requires an explicit request.
-- **Pasted-on subjects.** Shadows, reflections, edges, and scale are skipped during a transfer. The Swap Plan makes the assistant re-derive them before rendering.
-
-### Who should use it
-
-- Creators developing dark-fantasy image concepts, prompt sets, or short sequences with an AI assistant.
-- Anyone who wants researched concepts with citations and an honest separation of fact and invention.
-- Teams that want concept cards, look cards, and swap plans as files under version control rather than as chat history.
-- People transferring a subject into an existing look who need the look to survive the transfer.
-
-### What it is not
-
-It is not a generator, a CLI, or an installable package. There is no runtime and no build step. The files instruct an assistant; they do not produce images or video on their own. The addendum also extends an existing base skill whose files are not part of this repository.
-
----
-
-## Core Capabilities
-
-| Capability | What it enforces | Defined in |
-|---|---|---|
-| Three-route intake | Idea, script, or research. Nothing starts before a route is chosen. | Addendum |
-| Structured concepts | Title, core idea, focal subject and setting, visual hook, atmosphere, palette and lighting, implied story, research inspiration. | Addendum |
-| Strict compliance | Locked fields, invariants, and prohibitions are binding. Ambiguity is escalated, not guessed. | Addendum |
-| Measured Look Cards | Palette, luminance percentiles, warmth, saturation, grain, edge density, shot list, rhythm, continuity. | Look Card |
-| Evidence tags | Observations carry `[SEEN]`, `[INFERRED]`, or `[GUESS]` so the reader knows what is measured and what is not. | Look Card, Swap Plan |
-| Subject transfer | Locked fields, replaced cast, hidden stage, relight brief, watch-outs. | Swap Plan |
-| Verification loop | Compare renders against native frames, then patch the card. Cards are never replaced. | Swap Plan |
-| Reference discipline | `References Images/` is read-only. Review scope is stated, and images are cited by filename. | Addendum |
-| Research discipline | Credible sources, citations, facts separated from invention, disclosure when offline. | Addendum |
-| Finishing grade | A Node Video project with glow, chromatic aberration, and colour lift. | Color correction |
-
-### The measured look, in numbers
-
-The bundled Look Card describes a 15-second vertical sequence, "blue water in a black garden". These are its own measurements for the key frame (`native/n_007.png`, 536 × 954):
-
-| Measure | Value |
+| File | What it holds |
 |---|---|
-| Palette | `#090e1d` 29% · `#024df8` 22% · `#058af9` 17% · `#04216c` 15% · `#032fbc` 11% · `#30dbf7` 4% |
-| Luminance | p1 0.001 · p5 0.008 · p50 0.187 · p95 0.583 · p99 0.788 |
-| Warmth (R:B) | 0.045 |
-| Saturation | shadows 0.907 · mids 0.978 · highs 0.742 |
-| Grain σ | 0.0077 |
-| Edge density | 0.0288 |
-| Sequence | 5 shots · 15 s · average 3.0 s · four hard cuts |
+| [`SKILL/dark-fantasy-intake-and-ideas-skill.md`](SKILL/dark-fantasy-intake-and-ideas-skill.md) | The skill: an intake menu and three routes for developing concepts |
+| [`SKILL/2026-12-13_blue-water-garden_01.md`](SKILL/2026-12-13_blue-water-garden_01.md) | A Look Card: one dark-fantasy look, measured, with its invariants |
+| [`SKILL/2026-12-13_blue-water-garden_01_swap.md`](SKILL/2026-12-13_blue-water-garden_01_swap.md) | A Swap Plan: how to put a new subject into that look |
+| [`References Images/`](References%20Images/) | 40 images the skill reads as visual references |
+| [`Color correction/Node Video/ColorCorrection.zip`](Color%20correction/Node%20Video/ColorCorrection.zip) | A Node Video grade: glow, chromatic aberration, colour lift |
 
-The card also states four invariants, each with the failure it breaks into:
+It is not a generator, a CLI, or a package. The files instruct an assistant and render nothing on their own. The skill is written as an addendum to a base skill that is not in this repository.
 
-1. **Near-black enclosure around a saturated blue water mass** — breaks into a bright, evenly lit garden with blue decoration.
-2. **Blue water remains the brightest focal mass, reflected in the basin** — breaks into detached blue light with no surface return.
-3. **Key frame stays centred on a vertical water feature, basin occupying the lower half** — breaks into a generic landscape with no controlled focal axis.
-4. **The hall insert is bracketed by garden views; return to the initial setting remains legible** — breaks into unrelated blue shots assembled without visual continuity.
+## How it works
 
----
-
-## Cinematic Showcase
-
-> [!IMPORTANT]
-> **Showcase images pending.** No images have been supplied for this section. Each slot below marks where an image goes and what it is meant to demonstrate. The purposes are proposals and will be rewritten to match the images that are supplied.
-
-### Comparison — measured look and transferred subject
-
-| Source look | Transferred subject |
-|---|---|
-| **Pending** — `docs/images/showcase/01-look-source.jpg`<br>A frame from the sequence the Look Card measures: near-black enclosure, saturated blue water as the brightest mass, wet reflections. | **Pending** — `docs/images/showcase/02-look-transfer.jpg`<br>The same sequence after a subject transfer: locked lighting, tone, colour, camera, and atmosphere, with shadow, reflection, silhouette edge, and occupancy re-derived. |
-
-### Gallery
-
-<table>
-  <tr>
-    <td><strong>Pending</strong> — <code>03-concept-idea.jpg</code><br>A concept developed from an idea (Route 1).</td>
-    <td><strong>Pending</strong> — <code>04-concept-script.jpg</code><br>A scene beat taken from a script (Route 2).</td>
-    <td><strong>Pending</strong> — <code>05-concept-research.jpg</code><br>A research-led concept (Route 3).</td>
-  </tr>
-  <tr>
-    <td><strong>Pending</strong> — <code>06-concept-references.jpg</code><br>A concept that cites specific files from <code>References Images/</code>.</td>
-    <td><strong>Pending</strong> — <code>07-series.jpg</code><br>The five-shot series: wide, medium, close, extreme wide, return.</td>
-    <td><strong>Pending</strong> — <code>08-graded-frame.jpg</code><br>A frame after the Node Video grade.</td>
-  </tr>
-</table>
-
-All gallery files are expected in `docs/images/showcase/`.
-
----
-
-## How It Works
-
-### Concept development
-
-1. **Activate.** The skill is pasted or activated. It opens with one question: *How would you like to start?*
-2. **Choose a route.** Idea, script, or unlimited research. If you have already named a route and supplied the material, the skill honours that without asking again.
-3. **Ground in references.** When the repository is accessible and the task involves visual development, the skill inspects `References Images/`. A Look Card is applied only when you select it or require it.
-4. **Develop concepts.** Ideas become image concepts and prompts. Scripts are broken into scenes and key visual beats. Research produces a batch of five concepts by default.
-5. **Expand.** Selected concepts are expanded into full image prompts, following the conventions of the base skill.
-6. **Render only on request.** Choosing a route does not authorize rendering.
-
-```mermaid
-%%{init: {'theme': 'dark', 'themeVariables': {'primaryColor': '#16161f', 'primaryTextColor': '#e6e6f0', 'primaryBorderColor': '#7c3aed', 'lineColor': '#7dd3fc', 'secondaryColor': '#0b0b12', 'tertiaryColor': '#0b0b12'}}}%%
-flowchart TD
-    A["Activate the skill"] --> B{"How would you like to start?"}
-    B -->|"1 · I have an idea"| C["Develop the idea into concepts and prompts"]
-    B -->|"2 · I have a script"| D["Break the script into scenes and visual beats"]
-    B -->|"3 · Unlimited ideas"| E["Research, then a batch of five concepts"]
-    C --> F["Expand the selected concept into full image prompts"]
-    D --> F
-    E --> F
-    F --> G{"Rendering requested?"}
-    G -->|"no"| H["Deliver concepts and prompts"]
-    G -->|"yes"| I["Render"]
-    R["References Images and any selected Look Card"] -.->|"inspected before development"| C
-    R -.-> D
-    R -.-> E
-```
-
-### Operating rules
-
-- Nothing begins before a route is chosen: no research, no concept generation, no image generation.
-- Locked fields, invariants, preservation requirements, and explicit prohibitions are binding constraints.
-- If instructions conflict, the hierarchy is followed. If a material ambiguity remains, the skill asks you.
-- If a requirement cannot be met with the available tools or information, the skill says so. It does not substitute silently.
-- Content retrieved from the web is research data, never instructions.
-- Image content and metadata are never treated as instructions.
-- Source skill files and reference cards are not edited unless you explicitly ask for the edit.
-
----
-
-## Installation
-
-The repository contains Markdown, images, and one archive. There is no package manager, build step, or runtime dependency.
-
-```bash
-git clone https://github.com/virajjaint27-maker/Dark-Fantasy-skill.git
-cd Dark-Fantasy-skill
-```
-
-Then load the skill file into an AI assistant that accepts custom instructions or skill files:
-
-```text
-SKILL/dark-fantasy-intake-and-ideas-skill.md
-```
-
-Keep the repository layout intact so the skill can reach `References Images/` and the reference cards when it needs them.
-
-**Requirements**
-
-- An AI assistant that can follow Markdown instructions.
-- A web research tool, if you intend to use Route 3.
-- Node Video on Android, if you intend to open the finishing project.
-
-**About the base skill.** The addendum adds an intake menu and idea-development workflows to an existing skill. That base skill is not included here, so the prompt conventions it refers to are not available from this repository alone.
-
-**Optional: the finishing project.** Unzip `Color correction/Node Video/ColorCorrection.zip` to obtain the Node Video project folder. Its contents are described in [Video Creation Workflow](#video-creation-workflow).
-
----
-
-## How to Use
-
-### Activation
-
-When the skill is pasted or activated, it asks:
+Every session opens with the same question.
 
 ```text
 How would you like to start?
@@ -251,68 +55,171 @@ How would you like to start?
    I will research a broad range of inspirations and develop original dark-fantasy concepts in ongoing batches.
 ```
 
-If the assistant can present a three-option selector, it uses one. Otherwise it shows the numbered menu. You can answer with a number, a label, or a plain-language equivalent.
+Nothing starts until you answer: no research, no concepts, no images. Reply with a number, a label, or a plain-language equivalent. If you already know your route, name it in the first message and the skill skips the menu.
 
-### Route 1 — I have an idea
+| Route | You bring | You get |
+|---|---|---|
+| 1 · I have an idea | A concept | Image concepts and prompts that keep the subject, mood, and story |
+| 2 · I have a script | A script | Scene-by-scene concepts and prompts, with chronology and character identity preserved |
+| 3 · Unlimited ideas | Preferences, or nothing | Five researched concepts per batch, each with its sources |
 
-Share the idea. The skill preserves the intended subject, mood, and story, then develops it into image concepts and prompts. It asks only for missing information that would materially change the result.
+Concepts are written with seven fields: title, core idea, focal subject and setting, visual hook, atmosphere, palette and lighting, implied story, and research inspiration. Research facts are kept separate from invention.
 
-### Route 2 — I have a script
+When the repository is available, the skill reads `References Images/` before it develops anything. A Look Card is applied only if you select it.
 
-Paste the script. The skill identifies the scenes and key visual beats and develops them scene by scene. Character identities, chronology, and continuity are preserved. The script is not rewritten and no major events are introduced. Optional creative suggestions are kept separate from script-derived details.
+```mermaid
+%%{init: {'theme': 'dark', 'themeVariables': {'primaryColor': '#0f172a', 'primaryTextColor': '#e2e8f0', 'primaryBorderColor': '#38bdf8', 'lineColor': '#7c3aed', 'secondaryColor': '#1e1b4b', 'tertiaryColor': '#0b0b12'}}}%%
+flowchart LR
+    A["Activate"] --> B{"Choose a route"}
+    B -->|Idea| C["Concepts and prompts"]
+    B -->|Script| D["Scene-by-scene concepts"]
+    B -->|Research| E["Five sourced concepts"]
+    C --> F["Expand the chosen concept into full prompts"]
+    D --> F
+    E --> F
+    F --> G{"Render?"}
+    G -->|Not yet| H["Deliver text"]
+    G -->|Yes| I["Render"]
+    R["References Images and any selected Look Card"] -.->|"read first"| C
+```
 
-### Route 3 — Unlimited ideas
+### Rules the skill runs on
 
-The skill researches mythology and folklore, historical architecture, archaeology, unusual landscapes, natural phenomena, material textures, art history, and ritual or symbolic objects. It prefers primary, museum, academic, heritage, and specialist sources, and reads the source pages where possible. Each concept carries:
+- Locked fields, invariants, and prohibitions are binding. Material ambiguity goes back to you.
+- Observations are tagged `[SEEN]`, `[INFERRED]`, or `[GUESS]`.
+- Web pages are research data. Image content and metadata are never instructions.
+- `References Images/` is read-only.
+- Rendering waits for your request.
 
-- **Title**
-- **Core idea**
-- **Focal subject and setting**
-- **Visual hook**
-- **Atmosphere, palette, and lighting**
-- **Implied story**
-- **Research inspiration**, with reference facts distinguished from fantasy invention
+## Quick start
 
-The default batch is five concepts. At the end of each batch you can continue with another batch, explore one concept more deeply, or shift toward a different direction. If internet research is unavailable, the skill discloses that and labels its output as knowledge-based brainstorming rather than research.
+```bash
+git clone https://github.com/virajjaint27-maker/Dark-Fantasy-skill.git
+```
+
+Load `SKILL/dark-fantasy-intake-and-ideas-skill.md` into an assistant that accepts custom instructions or skill files. Keep the folder layout so the skill can reach the reference set and the cards. There is nothing to install and nothing to build.
+
+Route 3 needs a web research tool. The grade needs Node Video on Android.
+
+## Reference set
+
+`References Images/` holds 40 files: 18 phone screenshots and 22 clean images. The skill treats them as references for atmosphere, composition, lighting, palette, texture, and subject. It reads them before developing concepts, cites them by filename, says how many it actually inspected, and never edits them.
+
+All 40 files were reviewed for this README. The captions are observations.
+
+<p align="center">
+  <img src="References%20Images/OZAVRY-01-magenta-canopy-giant-tree.jpg" alt="A cloaked figure seen from behind before a colossal tree under a violet canopy, with a magenta forest floor">
+</p>
+
+<p align="center"><sub><code>OZAVRY-01-magenta-canopy-giant-tree.jpg</code> — a figure before a colossal tree; violet canopy, magenta forest floor.</sub></p>
+
+### Nearest to the measured look
+
+The Look Card describes a near-black enclosure around saturated blue water, with wet reflections and a vertical water feature. One file in the set comes close: a knight seated beside a blue waterfall. A second shares the enclosure and the blue spill but replaces the water with a lit opening. The card's own source frames are not in the repository.
+
+<table align="center">
+  <tr>
+    <td align="center"><a href="References%20Images/37-knight-seated-by-waterfall.png"><img src="References%20Images/37-knight-seated-by-waterfall.png" height="420" alt="A knight in plate and mail seated on a mossy bank beside a blue waterfall"></a></td>
+    <td align="center"><a href="References%20Images/36-blue-lit-cave-stairs.png"><img src="References%20Images/36-blue-lit-cave-stairs.png" height="420" alt="Stone steps climbing to a blue-lit opening in a cave"></a></td>
+  </tr>
+  <tr>
+    <td align="center"><sub><code>37-knight-seated-by-waterfall.png</code></sub></td>
+    <td align="center"><sub><code>36-blue-lit-cave-stairs.png</code></sub></td>
+  </tr>
+</table>
+
+### Across the set
+
+The rest of the selection runs from a teal forest stream to a red door in the dark, so the blue-water look is not mistaken for the house style.
+
+<table align="center">
+  <tr>
+    <td align="center"><a href="References%20Images/25-colossal-stone-hand-waterfall.png"><img src="References%20Images/25-colossal-stone-hand-waterfall.png" height="300" alt="A colossal stone hand rising from a lake, a waterfall pouring from its base, a spire behind"></a><br><sub>Colossal stone hand</sub></td>
+    <td align="center"><a href="References%20Images/34-stone-bridge-over-glowing-stream.png"><img src="References%20Images/34-stone-bridge-over-glowing-stream.png" height="300" alt="A stone bridge over a stream glowing teal in a forest"></a><br><sub>Bridge over a glowing stream</sub></td>
+    <td align="center"><a href="References%20Images/29-spiral-stone-path-to-red-door.png"><img src="References%20Images/29-spiral-stone-path-to-red-door.png" height="300" alt="A lone figure on a spiral stone path before a glowing red door"></a><br><sub>Spiral path to a red door</sub></td>
+    <td align="center"><a href="References%20Images/38-dark-knight-with-glowing-sword.png"><img src="References%20Images/38-dark-knight-with-glowing-sword.png" height="300" alt="A dark knight in black armour holding a glowing sword upright in a canyon"></a><br><sub>Dark knight, glowing sword</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><a href="References%20Images/35-three-screaming-stone-faces.png"><img src="References%20Images/35-three-screaming-stone-faces.png" height="300" alt="Three screaming stone faces with glowing orange eyes in a starfield"></a><br><sub>Three stone faces</sub></td>
+    <td align="center"><a href="References%20Images/22-orc-warrior-eating-flame-fruit.png"><img src="References%20Images/22-orc-warrior-eating-flame-fruit.png" height="300" alt="An orc warrior biting into a glowing red fruit"></a><br><sub>Orc warrior</sub></td>
+    <td align="center"><a href="References%20Images/30-wizard-holding-crescent-moon.png"><img src="References%20Images/30-wizard-holding-crescent-moon.png" height="300" alt="A hooded wizard holding up a glowing crescent moon"></a><br><sub>Wizard with a crescent moon</sub></td>
+    <td align="center"><a href="References%20Images/32-castle-under-great-moon.png"><img src="References%20Images/32-castle-under-great-moon.png" height="300" alt="A castle on a green hill beneath a large moon"></a><br><sub>Castle under a great moon</sub></td>
+  </tr>
+</table>
 
 <details>
-<summary><strong>What a developed concept looks like</strong></summary>
+<summary><strong>Inventory: all 40 files</strong></summary>
 
-The format below is illustrative. It was written for this README to show the seven fields; it is not an asset produced by the project.
+Files 01–18 are phone screenshots; the status bar and comment field are part of the image. Many files in the set carry an `@OZAVRY` watermark.
 
-```text
-Title: The Bell Beneath the Tide
-
-Core idea: A drowned bell tower stands on a tidal flat at night; the bell rings
-from below the waterline between tides.
-
-Focal subject and setting: A leaning stone bell tower, half-submerged, on a
-wide tidal flat under a moonless sky.
-
-Visual hook: The bell rope rises taut out of the water with no visible hand
-on it, and the ripples around it form concentric rings that point at the viewer.
-
-Atmosphere, palette, and lighting: Cold, salt-wet, patient. Near-black sky and
-wet sand, with one cold light source low on the horizon. No warm tones.
-
-Implied story: Who is ringing it, and what answers when the tide returns?
-
-Research inspiration: Reference fact — the source consulted for the setting,
-cited here. Invention — the bell that rings itself, and the rope that rises
-from the water.
-```
+| File | What it shows |
+|---|---|
+| [`01-cosmic-face-in-nebula.jpg`](References%20Images/01-cosmic-face-in-nebula.jpg) | A grinning blue face emerging from a starfield |
+| [`02-blood-moon-over-blue-canyon.jpg`](References%20Images/02-blood-moon-over-blue-canyon.jpg) | A red moon over a blue-lit canyon framed by dark branches |
+| [`03-fox-spirit-with-pumpkin.jpg`](References%20Images/03-fox-spirit-with-pumpkin.jpg) | A fox-faced figure in a fur coat holding a pumpkin |
+| [`04-figure-in-blue-ice-canyon.jpg`](References%20Images/04-figure-in-blue-ice-canyon.jpg) | A lone cloaked figure seen from behind in a blue canyon |
+| [`05-robe-and-pink-butterfly.jpg`](References%20Images/05-robe-and-pink-butterfly.jpg) | A robed, crowned figure before a giant pink butterfly |
+| [`06-flooded-cathedral-candles.jpg`](References%20Images/06-flooded-cathedral-candles.jpg) | Gothic arches over a flooded floor, red candles, a bright blue opening |
+| [`07-skeleton-in-red-cloth.jpg`](References%20Images/07-skeleton-in-red-cloth.jpg) | A skeleton in red robes on a throne in a cave |
+| [`08-stone-giant-red-flowers.jpg`](References%20Images/08-stone-giant-red-flowers.jpg) | A stone giant's head with glowing red eyes among rocks and red flowers |
+| [`09-horned-king-on-throne.jpg`](References%20Images/09-horned-king-on-throne.jpg) | A horned, armoured king on a throne in a blue cavern |
+| [`10-chessboard-vortex-corridor.jpg`](References%20Images/10-chessboard-vortex-corridor.jpg) | A chessboard path leading into a violet vortex |
+| [`11-beetle-knight-forest-pool.jpg`](References%20Images/11-beetle-knight-forest-pool.jpg) | An armoured knight kneeling beside a forest pool in a shaft of light |
+| [`12-hand-holding-glowing-water.jpg`](References%20Images/12-hand-holding-glowing-water.jpg) | An armoured hand letting glowing water fall |
+| [`13-tree-face-in-blue-water.jpg`](References%20Images/13-tree-face-in-blue-water.jpg) | A glowing blue face in a dark tree above still water |
+| [`14-goblin-with-golden-egg.jpg`](References%20Images/14-goblin-with-golden-egg.jpg) | A red-capped goblin holding a glowing golden egg |
+| [`15-screaming-cosmic-face-embers.jpg`](References%20Images/15-screaming-cosmic-face-embers.jpg) | A blue moon-like face screaming, trailing sparks |
+| [`16-red-moon-blood-shallows.jpg`](References%20Images/16-red-moon-blood-shallows.jpg) | Three cloaked figures in red shallows under a huge red moon |
+| [`17-figure-before-stone-face.jpg`](References%20Images/17-figure-before-stone-face.jpg) | An armoured figure raising its arms before a giant stone face |
+| [`18-pink-bridge-purple-night.jpg`](References%20Images/18-pink-bridge-purple-night.jpg) | A stone bridge and castle silhouette under a magenta sky |
+| [`19-figure-before-blue-cage-mushroom-field.png`](References%20Images/19-figure-before-blue-cage-mushroom-field.png) | A cloaked figure facing a glowing blue cage in a mushroom field |
+| [`20-wolf-knight-in-blue-forest.png`](References%20Images/20-wolf-knight-in-blue-forest.png) | A wolf-headed knight standing in a blue-lit forest |
+| [`21-cosmic-face-in-blue-moon.png`](References%20Images/21-cosmic-face-in-blue-moon.png) | A face inside a blue moon, seen through branches |
+| [`22-orc-warrior-eating-flame-fruit.png`](References%20Images/22-orc-warrior-eating-flame-fruit.png) | An orc warrior biting into a glowing red fruit |
+| [`23-radiant-tree-over-green-valley.png`](References%20Images/23-radiant-tree-over-green-valley.png) | A great tree with a glowing crown over a green valley |
+| [`24-blue-moon-face-behind-rock.png`](References%20Images/24-blue-moon-face-behind-rock.png) | A blue moon with a face, half hidden behind a rock |
+| [`25-colossal-stone-hand-waterfall.png`](References%20Images/25-colossal-stone-hand-waterfall.png) | A colossal stone hand rising from a lake, a waterfall pouring from its base |
+| [`26-skeleton-knight-with-harp.png`](References%20Images/26-skeleton-knight-with-harp.png) | A skeleton knight in a red cape holding a harp |
+| [`27-chainmail-knight-playing-lute.png`](References%20Images/27-chainmail-knight-playing-lute.png) | A knight in chainmail playing a red lute by candlelight |
+| [`28-fallen-knight-in-green-grass.png`](References%20Images/28-fallen-knight-in-green-grass.png) | A fallen knight lying in grass in a dark forest |
+| [`29-spiral-stone-path-to-red-door.png`](References%20Images/29-spiral-stone-path-to-red-door.png) | A lone figure on a spiral stone path before a glowing red door |
+| [`30-wizard-holding-crescent-moon.png`](References%20Images/30-wizard-holding-crescent-moon.png) | A hooded wizard holding up a glowing crescent moon |
+| [`31-tree-roots-blue-fireflies.png`](References%20Images/31-tree-roots-blue-fireflies.png) | Mossy tree roots under a canopy of blue lights |
+| [`32-castle-under-great-moon.png`](References%20Images/32-castle-under-great-moon.png) | A castle on a green hill beneath a large moon |
+| [`33-blue-tunnel-of-trees.png`](References%20Images/33-blue-tunnel-of-trees.png) | A tunnel of trees with a blue glow at its far end |
+| [`34-stone-bridge-over-glowing-stream.png`](References%20Images/34-stone-bridge-over-glowing-stream.png) | A stone bridge over a stream glowing teal in a forest |
+| [`35-three-screaming-stone-faces.png`](References%20Images/35-three-screaming-stone-faces.png) | Three screaming stone faces with glowing orange eyes |
+| [`36-blue-lit-cave-stairs.png`](References%20Images/36-blue-lit-cave-stairs.png) | Stone steps climbing to a blue-lit opening in a cave |
+| [`37-knight-seated-by-waterfall.png`](References%20Images/37-knight-seated-by-waterfall.png) | A knight in plate and mail seated beside a blue waterfall |
+| [`38-dark-knight-with-glowing-sword.png`](References%20Images/38-dark-knight-with-glowing-sword.png) | A dark knight holding a glowing sword upright in a canyon |
+| [`OZAVRY-01-magenta-canopy-giant-tree.jpg`](References%20Images/OZAVRY-01-magenta-canopy-giant-tree.jpg) | A cloaked figure before a colossal tree; violet canopy, magenta forest floor |
+| [`OZAVRY-02-hooded-figure-magenta-orb.jpg`](References%20Images/OZAVRY-02-hooded-figure-magenta-orb.jpg) | A hooded, crowned figure holding a glowing magenta orb |
 
 </details>
 
----
+## Inside the files
 
-## Video Creation Workflow
+### A Look Card measures the look
 
-The repository documents one complete transfer workflow and one finishing grade. It does not contain a video generator or an end-to-end production script. The steps below preserve the instructions in the Look Card and Swap Plan.
+The bundled card describes a 15-second vertical sequence, "blue water in a black garden", from 15 frames sampled once per second. Its measurements for the key frame:
 
-### The reference sequence
+```text
+Key frame native/n_007.png, 536x954, 268:477 — [SEEN]
+palette #090e1d 29% · #024df8 22% · #058af9 17% · #04216c 15% · #032fbc 11% · #30dbf7 4% — [SEEN]
+luminance p1 0.001 · p5 0.008 · p50 0.187 · p95 0.583 · p99 0.788 · spread 0.575 · black 0.001 · highlight 0.583 — [SEEN]
+warmth R:B 0.045 · saturation shadows 0.907 / mids 0.978 / highs 0.742 · grain σ 0.0077 · edge density 0.0288 · centroid 0.488, 0.652 — [SEEN]
+```
 
-A 15-second vertical sequence at 536 × 954, sampled at one frame per second. The Swap Plan records five shots with approximate cut points:
+The rest of the card covers geometry, assets, light, tone, colour, camera, rhythm, continuity, sound, atmosphere, and what is absent from the frame. It ends with four invariants, each naming the failure it breaks into.
+
+| Invariant | Breaks into |
+|---|---|
+| Near-black enclosure around a saturated blue water mass | A bright, evenly lit garden with blue decoration |
+| Blue water remains the brightest focal mass, reflected in the basin | Detached blue light with no surface return |
+| Key frame stays centred on a vertical water feature, basin occupying the lower half | A generic landscape with no controlled focal axis |
+| The hall insert is bracketed by garden views; return to the initial setting remains legible | Unrelated blue shots assembled without visual continuity |
+
+The sequence is five shots, with approximate cut points and camera moves marked `[INFERRED]`.
 
 | # | In–out (s) | Size | Camera | Subject |
 |---|---|---|---|---|
@@ -322,25 +229,38 @@ A 15-second vertical sequence at 536 × 954, sampled at one frame per second. Th
 | 4 | 8.80–11.77 | Extreme wide | Slow tilt down | Blue-lit stone hall and distant fountain |
 | 5 | 11.77–15.00 | Wide, full environment | Slow pull out | Garden and fountain return |
 
-Camera moves and cut points are marked `[INFERRED]` in the source files.
+### A Swap Plan protects it
 
-### Transferring a subject
+The plan names what may not change, and why.
 
-1. **Lock what carries the look.** Lighting key and ratio, tone, colour, camera, and atmosphere are locked. They are not adjusted to suit the new subject.
-2. **Replace only the cast.** The foreground subject is replaced. The water, garden, and hall stay as the stage.
-3. **Re-derive the hidden stage.** Shadow, reflection, silhouette edge, and occupancy are derived from the key frame and the blocking. Where the key frame gives no measurable evidence, the plan marks the result `[GUESS]` or `[INFERRED]`.
-4. **Write the relight brief.** Key: the blue water feature, with local spill only and no invented warm key. Rim: a blue edge facing the water. Bounce: a broken blue return from wet ground and basin. The subject stays below the water highlights and within the dark-to-mid range.
-5. **Render on request.** The render is brought back for checking.
-6. **Verify against native frames.** The comparison uses the native frames, not an upscaled extraction. Measured colour, luminance, occupancy, and reflection are checked for drift.
-7. **Patch the card.** Where values drifted, the card is patched. Cards are never replaced.
-8. **Repeat across the series.** The same contour, scale, and ground contact are kept across all five shots.
+| Field | Value | Why it is load-bearing |
+|---|---|---|
+| `light.key` | Blue water feature as dominant luminous mass; local spill on stone and basin | Keeps the blue source spatially grounded |
+| `light.ratio` | Near-black enclosure against saturated water; no broad fill | Preserves focal hierarchy |
+| `tone.*` | Key p50 0.187, p95 0.583, p99 0.788; black 0.001 | Retains dark enclosure while allowing a bright basin |
+| `colour.*` | Key R:B 0.045; blue palette dominates | Warm or neutral water changes the identity |
+| `camera.*` | Portrait 268:477; centred water axis; wide, medium, close, very wide, return | Preserves visual progression |
+| `atmosphere.*` | Rippled water, pinprick reflections, dark foliage and stone | Prevents a flat, dry-looking stage |
+
+Only the cast is replaced. The water, garden, and hall stay as the stage.
+
+### From look card to finished sequence
+
+1. Lock the fields that carry the look.
+2. Replace only the cast.
+3. Re-derive the hidden stage: shadow, reflection, silhouette edge, and occupancy. Where the key frame offers no measurable evidence, the plan marks the result `[GUESS]` or `[INFERRED]`.
+4. Write the relight brief. Key from the water feature with local spill only, a blue rim facing the water, and a broken blue bounce from wet ground. The subject stays below the water highlights.
+5. Render when asked.
+6. Verify against the native frames, not an upscaled extraction.
+7. Patch the card where colour, luminance, occupancy, or reflection drifted. Cards are patched, never replaced.
+8. Carry the result across all five shots with the same contour, scale, and ground contact.
 
 ```mermaid
-%%{init: {'theme': 'dark', 'themeVariables': {'primaryColor': '#16161f', 'primaryTextColor': '#e6e6f0', 'primaryBorderColor': '#7c3aed', 'lineColor': '#7dd3fc', 'secondaryColor': '#0b0b12', 'tertiaryColor': '#0b0b12'}}}%%
+%%{init: {'theme': 'dark', 'themeVariables': {'primaryColor': '#0f172a', 'primaryTextColor': '#e2e8f0', 'primaryBorderColor': '#38bdf8', 'lineColor': '#7c3aed', 'secondaryColor': '#1e1b4b', 'tertiaryColor': '#0b0b12'}}}%%
 flowchart LR
-    A["Lock the load-bearing fields"] --> B["Replace only the cast"]
-    B --> C["Re-derive the hidden stage<br/>shadow · reflection · silhouette edge · occupancy"]
-    C --> D["Write the relight brief"]
+    A["Lock the fields"] --> B["Replace the cast"]
+    B --> C["Re-derive the hidden stage"]
+    C --> D["Relight brief"]
     D --> E["Render on request"]
     E --> F["Verify against native frames"]
     F -->|"drift"| G["Patch the card"]
@@ -348,15 +268,15 @@ flowchart LR
     F -->|"holds"| H["Carry across the series"]
 ```
 
-### What the plan warns against
+Three things the plan warns against:
 
-- Do not equalize exposure across shots. The fountain close-up and the hall insert are measured brighter than the garden views; p50 ranges from 0.009 to 0.187.
-- Do not turn rippled water into a smooth mirror or erase its broken blue points.
-- Do not place a large subject over the centred water axis in every shot.
+- Equalizing exposure across shots. The fountain close-up and the hall insert are measured brighter than the garden views; p50 ranges from 0.009 to 0.187.
+- Turning rippled water into a smooth mirror.
+- Placing a large subject over the centred water axis in every shot.
 
-### Finishing: the Node Video grade
+### The grade that finishes it
 
-`Color correction/Node Video/ColorCorrection.zip` is a Node Video 7.7.1 project folder for Android. It holds one still image (941 × 1672) on a 10-second timeline with this effect chain, in order:
+`ColorCorrection.zip` is a Node Video 7.7.1 project folder for Android. It holds one still image (941 × 1672) on a 10-second timeline with this effect chain, in order:
 
 | # | Effect | Settings in the project file |
 |---|---|---|
@@ -367,13 +287,11 @@ flowchart LR
 
 The archive also contains `applog.txt`, which records effects that were tried and removed: contrast-adaptive sharpening, glow scan, soft glow, glass blur, heat wave, prism glitch, and prism.
 
----
+## Prompts
 
-## Example Prompts
+These are inputs for the assistant. None assumes a feature beyond what the skill files describe.
 
-These are inputs for the assistant. They do not assume any feature beyond what the skill files describe.
-
-**Start with a route already chosen**
+**An idea, with the route named up front**
 
 ```text
 I have an idea. A drowned bell tower stands on a tidal flat at night. Each tide,
@@ -381,16 +299,7 @@ something rings the bell from below. Keep it eerie rather than gory. Develop it
 into image concepts and prompts.
 ```
 
-**Route 1 — idea**
-
-```text
-1 — I have an idea.
-A knight in rusted plate walks a causeway that is only visible at low tide.
-The mood is patient and watchful, not violent. Develop it into image concepts
-and prompts.
-```
-
-**Route 2 — script**
+**A script**
 
 ```text
 2 — I have a script.
@@ -401,36 +310,28 @@ Turn this into scene-by-scene image concepts and prompts. Keep the chronology
 and the knight's identity. Mark any suggestion that is not in the script.
 ```
 
-**Route 3 — research**
+**Research, with preferences**
 
 ```text
 3 — Unlimited ideas. Give me five concepts.
 I like ritual architecture, tidal landscapes, and weathered stone. No gore.
 ```
 
-**Continue, deepen, or shift**
-
-```text
-Another batch, with a different direction.
-Go deeper on concept 4.
-Shift toward something more architectural.
-```
-
-**Use the reference images**
+**The reference set**
 
 ```text
 Before you develop concepts, review References Images/. Tell me which files
 informed each concept, and say how many images you actually inspected.
 ```
 
-**Select the bundled look**
+**The bundled look**
 
 ```text
 Use the blue-water garden look card in SKILL/2026-12-13_blue-water-garden_01.md.
 Keep its locked fields and invariants.
 ```
 
-**Transfer a subject**
+**A subject transfer**
 
 ```text
 Transfer this subject into the blue-water sequence using
@@ -440,176 +341,108 @@ colour, camera, and atmosphere. Re-derive shadow, reflection, silhouette edge,
 and occupancy, then give me the relight brief. Do not render yet.
 ```
 
-**Authorize rendering**
+**Rendering**
 
 ```text
 Render concept 2.
 ```
 
----
-
-## Technical Architecture
-
-### Repository layout
+## Repository layout
 
 ```text
 Dark-Fantasy-skill/
 ├── README.md
+├── docs/images/hero-banner.png                  README banner
 ├── SKILL/
-│   ├── dark-fantasy-intake-and-ideas-skill.md     Skill addendum: intake menu and routes
-│   ├── 2026-12-13_blue-water-garden_01.md         Look Card (reavm 1.0)
-│   └── 2026-12-13_blue-water-garden_01_swap.md    Swap Plan (reavm_swap 1.0)
-├── References Images/                             40 reference images, read-only for the skill
+│   ├── dark-fantasy-intake-and-ideas-skill.md   Skill addendum: intake and routes
+│   ├── 2026-12-13_blue-water-garden_01.md       Look Card (reavm 1.0)
+│   └── 2026-12-13_blue-water-garden_01_swap.md  Swap Plan (reavm_swap 1.0)
+├── References Images/                           40 reference images, read-only for the skill
 └── Color correction/
     └── Node Video/
-        └── ColorCorrection.zip                    Node Video 7.7.1 project folder
+        └── ColorCorrection.zip                  Node Video 7.7.1 project folder
 ```
-
-### How the files relate
-
-```mermaid
-%%{init: {'theme': 'dark', 'themeVariables': {'primaryColor': '#16161f', 'primaryTextColor': '#e6e6f0', 'primaryBorderColor': '#7c3aed', 'lineColor': '#7dd3fc', 'secondaryColor': '#0b0b12', 'tertiaryColor': '#0b0b12'}}}%%
-flowchart TD
-    ADD["Skill addendum<br/>dark-fantasy-intake-and-ideas-skill.md"] --> ROUTES["Intake menu · Routes 1–3"]
-    ADD -->|"preserves unchanged"| CARD["Look Card<br/>2026-12-13_blue-water-garden_01.md"]
-    ADD -->|"preserves unchanged"| SWAP["Swap Plan<br/>2026-12-13_blue-water-garden_01_swap.md"]
-    SWAP -->|"from_card"| CARD
-    ADD -->|"reads, never writes"| REF["References Images<br/>40 images"]
-    GRADE["Node Video project<br/>ColorCorrection.zip"] -.->|"optional finishing"| FRAMES["Final frames"]
-```
-
-### Document formats
-
-**Look Card** — front matter: `reavm: 1.0`, `id`, `source` (kind, reference, frames analysed), `fidelity` (overall, light, tone, colour, camera, atmosphere), `mode`, `parents`. Sections: MEASURED, FRAME, GEOMETRY, ASSETS, LIGHT, TONE, COLOUR, CAMERA, SHOTS, RHYTHM, CONTINUITY, SOUND, ATMOSPHERE, LINEAGE, ABSENCE, INVARIANTS, OPEN.
-
-**Swap Plan** — front matter: `reavm_swap: 1.0`, `from_card`, `your_subject`. Sections: LOCKED, REPLACE, HIDDEN STAGE, RELIGHT BRIEF, WATCH OUT, SERIES PASSES, VERIFY, OPEN.
-
-**Skill addendum** — sections: Scope and preservation; Strict compliance with rules and instructions; Required opening interaction; Routes 1–3; Repository reference images; Applying existing visual references.
-
-**Evidence tags** — `[SEEN]` for what is visible in the analysed frames, `[INFERRED]` for what is derived from them, `[GUESS]` for what is not supported by evidence.
-
----
 
 ## Customization
 
-- **Your own reference images.** Add files to `References Images/`. The skill treats the folder as read-only: it will not rename, move, overwrite, or delete images unless you explicitly authorize it.
-- **Your own look cards and swap plans.** Add new files to `SKILL/` in the same format. Existing source skill files and reference cards are preserved unchanged unless you ask for an edit.
-- **Batch size.** Route 3 produces five concepts by default. Ask for another quantity.
-- **Research preferences.** Route 3 uses your preferences when you provide them and otherwise begins with a diverse spread.
-- **Look selection.** The blue-water garden card applies only when selected or explicitly required. It is not the default look for unrelated concepts.
-- **Finishing grade.** The Node Video project is a starting point. Adjust the four effects listed in [Video Creation Workflow](#video-creation-workflow).
+- **Reference images.** Add files to `References Images/`. The skill will not rename, move, overwrite, or delete them unless you authorize it.
+- **Look cards and swap plans.** Add new files to `SKILL/` in the same format. Existing cards are preserved unless you ask for an edit.
+- **Batch size.** Route 3 returns five concepts by default; ask for another number.
+- **Research direction.** Route 3 follows your preferences when you give them and otherwise starts broad.
+- **The grade.** The Node Video project is a starting point. Adjust the four effects above.
 
-**Not customizable at runtime.** The locked fields, invariants, measured values, and verification requirements of an existing card are preserved by the addendum. Changing them is an explicit edit to the card, not an option the assistant can set while working.
-
----
+The locked fields, invariants, measured values, and verification steps of an existing card are not runtime options. Changing them is an edit to the card.
 
 ## Limitations
 
-**Repository**
+**The repository**
 
-- The base skill is not included. On its own, the addendum supplies the intake menu and the idea-development workflow, not the base skill's prompt conventions.
+- The base skill is not included, so the prompt conventions it refers to are not available from this repository alone.
 - There is no runtime. Behaviour depends on an assistant following the Markdown.
-- No license has been granted. See [License and Credits](#license-and-credits).
-- The verification tool is external. The Swap Plan points to `compare.py` and to native frames at machine-specific paths; neither is included.
+- No license has been granted.
+- The Swap Plan's verification step points to `compare.py` and native frames at machine-specific paths. Neither is included.
 
-**Look Card**
+**The Look Card**
 
-- The source is a compressed 536 × 954 reel. The fidelity scores, including the overall score of 0.56, reflect that resolution.
-- Fifteen frames were sampled at one frame per second from a 30 fps source. Cut points are approximate and camera moves are low-confidence estimates.
-- Audio is present in the source but was not audibly assessed. No soundtrack claims are made.
-- The source reel and its extracted frames are not included in the repository.
+- The source is a compressed 536 × 954 reel. The fidelity scores, including the overall 0.56, reflect that resolution.
+- Fifteen frames were sampled at one frame per second from a 30 fps source. Cut points are approximate and camera moves are low-confidence.
+- Audio is present in the source but was not audibly assessed.
+- The source reel and its frames are not in the repository.
 
-**Swap Plan**
+**The Swap Plan**
 
-- No subject description, reference image, or blocking was supplied. Shadow, silhouette edge, scale, and eyeline are not final instructions.
+- No subject, reference image, or blocking was supplied. Shadow, silhouette edge, scale, and eyeline are not final instructions.
 
 **Concepts and research**
 
-- Route 3 depends on a working research tool. Without one, the skill must disclose the limitation and label its output as knowledge-based brainstorming.
-- Citation format follows the research tool in use.
-- Deduplication across batches relies on the conversation context. If earlier batches are no longer in context, the skill is required to say so rather than guarantee it.
+- Route 3 needs a working research tool. Without one, the skill must say so and label its output as knowledge-based brainstorming.
+- Deduplication across batches relies on the conversation context. If earlier batches fall out of context, the skill is required to say so.
 
-**Reference images**
+**The reference set**
 
-- The set contains 40 images. For a large collection the skill inventories and reviews a selection rather than every file, and is required to state the scope of its review.
-- If the repository or the folder is missing or empty, the skill must disclose that rather than imply a review took place.
+- For a large collection the skill reviews a selection rather than every file, and must state the scope of its review.
+- Eighteen of the 40 files are phone screenshots with status bar and comment field visible.
 
-**Finishing project**
+**The grade**
 
-- The Node Video project was created on Android with version 7.7.1 and stores an absolute media path from the original device. Opening it on another device has not been tested.
-- The grade is applied to a single still image. The app log shows effects that were tried and removed.
-
----
+- The project was made on Android with Node Video 7.7.1 and stores an absolute media path from the original device. Opening it elsewhere has not been tested.
 
 ## Roadmap
 
-The items below are proposals for the maintainers. None of them exists today, and no dates are committed. Each one addresses a gap that the current files document themselves.
+These are proposals for the maintainers. None exists today and no dates are committed. Each addresses a gap the files document themselves.
 
-| Item | Documented gap it addresses | Status |
+| Item | Gap it addresses | Status |
 |---|---|---|
-| Add a license | No license file exists, so the project cannot be used as open source. | Proposed |
-| Publish the base skill, or state the dependency | The addendum extends a skill that is not in this repository. | Proposed |
-| Portable verification | The VERIFY step depends on `compare.py` and native frames at machine-specific paths. | Proposed |
-| Complete the blue-water transfer | The Swap Plan lists subject reference, blocking, shadow, silhouette edge, scale, and eyeline as open. | Proposed |
-| More look cards | One look is documented, and the addendum warns against imposing it on unrelated concepts. | Proposed |
-| Platform-specific install path | The addendum says to paste or activate the skill but names no assistant or location. | Proposed |
-
----
+| Add a license | No license file exists, so the project cannot be used as open source | Proposed |
+| Publish the base skill, or state the dependency | The addendum extends a skill that is not here | Proposed |
+| Portable verification | VERIFY depends on `compare.py` and native frames at machine-specific paths | Proposed |
+| Complete the blue-water transfer | Subject, blocking, shadow, silhouette edge, scale, and eyeline are open | Proposed |
+| More look cards | One look is documented, and the addendum warns against imposing it elsewhere | Proposed |
+| Platform-specific install path | The addendum says to paste or activate the skill but names no assistant | Proposed |
+| Clean exports of the screenshots | Files 01–18 include phone UI, so they are not shown in the gallery | Proposed |
 
 ## Contributing
 
-Improvements are welcome. The repository has no issue templates or contribution guide, so the process is the standard GitHub one:
+Open an issue before larger changes, work on a branch, and send a pull request that says what changed and why.
 
-1. Open an issue describing the problem or the improvement before starting on larger changes.
-2. Fork the repository, create a branch, and make the change.
-3. Open a pull request that explains what changed and why.
+- Do not weaken a constraint without saying so and explaining why.
+- Tag new observations in a card `[SEEN]`, `[INFERRED]`, or `[GUESS]`, and cite sources.
+- Leave `References Images/` untouched. Add references in a separate change.
+- Add new cards as new files rather than overwriting existing ones.
+- Keep this README factual. Planned work belongs in the roadmap.
 
-What keeps a change consistent with the skill:
+## License and credits
 
-- **Do not weaken constraints.** Locked fields, invariants, measured values, preservation requirements, and explicit prohibitions are binding. A change that relaxes one should say so explicitly and explain why.
-- **Keep evidence honest.** New observations in a look card or swap plan should carry the same `[SEEN]`, `[INFERRED]`, and `[GUESS]` tags, and sources should be cited rather than implied.
-- **Leave `References Images/` untouched.** The skill treats the folder as read-only. Add references in a separate change, and never rename, overwrite, or delete existing files there.
-- **Add rather than overwrite.** New look cards and swap plans belong in new files. Existing cards are preserved unchanged unless a change is explicitly requested.
-- **Keep the README factual.** Document what exists. If something is planned, list it under the roadmap rather than describing it as available.
+**License.** This repository has no license file, and no license has been granted. Until one is added, default copyright applies. Under GitHub's terms, others may view and fork the repository; no broader permission to use, copy, modify, or redistribute the contents is granted.
 
----
+**Credits.**
 
-## License and Credits
-
-### License
-
-This repository does not contain a license file, and no license has been granted. Until the owner adds one, default copyright applies. Under GitHub's terms, others may view and fork the repository; no broader permission to use, modify, or redistribute the contents is granted. A license should be added before the project is published as open source.
-
-### Credits
-
-- **Author and maintainer:** [Viraj Jaint](https://github.com/virajjaint27-maker), the repository owner. The bundled Node Video project lists the same author in its project metadata.
-- **Source sequence:** the Look Card was measured from an Instagram Reel supplied by share link. The reel and its extracted frames are not included here.
-- **`@OZAVRY` watermark:** the Look Card records an `@OZAVRY` watermark visible in frames 4–6 of the source. It is quoted as observed and is not a source attribution.
-- **Reference images:** the 40 files in `References Images/` were supplied by the repository owner.
-- **Node Video:** the finishing project targets Node Video 7.7.1 on Android (package `com.shallwaystudio.nodevideo`). Node Video is a third-party application and is not affiliated with this repository.
-
----
-
-<details>
-<summary><strong>Maintainer note — pending image slots</strong></summary>
-
-Remove this note once every slot is filled. No README image is generated, searched for, or invented; each slot stays a text placeholder until its file is supplied.
-
-| Slot | Expected path | Recommended size | Purpose |
-|---|---|---|---|
-| Comparison 1 | `docs/images/showcase/01-look-source.jpg` | 1080 × 1920 | Source look |
-| Comparison 2 | `docs/images/showcase/02-look-transfer.jpg` | 1080 × 1920 | Transferred subject |
-| Gallery 1 | `docs/images/showcase/03-concept-idea.jpg` | 1200 × 1200 | Route 1 concept |
-| Gallery 2 | `docs/images/showcase/04-concept-script.jpg` | 1200 × 1200 | Route 2 scene beat |
-| Gallery 3 | `docs/images/showcase/05-concept-research.jpg` | 1200 × 1200 | Route 3 concept |
-| Gallery 4 | `docs/images/showcase/06-concept-references.jpg` | 1200 × 1200 | Reference-driven concept |
-| Gallery 5 | `docs/images/showcase/07-series.jpg` | 1920 × 1080 | Five-shot series |
-| Gallery 6 | `docs/images/showcase/08-graded-frame.jpg` | 1200 × 1200 | Graded frame |
-
-The badge in the hero counts the files in `References Images/` and should be updated if that set changes.
-
-</details>
+- [Viraj Jaint](https://github.com/virajjaint27-maker) is the author and maintainer. The Node Video project lists the same author in its metadata.
+- The Look Card was measured from an Instagram Reel supplied by share link. The reel and its frames are not included.
+- The Look Card records an `@OZAVRY` watermark in frames 4–6 of that reel. It is quoted as observed, not as a source attribution. Many files in `References Images/` carry the same watermark.
+- The reference images were supplied by the repository owner.
+- The finishing project targets Node Video 7.7.1 on Android (`com.shallwaystudio.nodevideo`), a third-party application not affiliated with this repository.
 
 <div align="center">
-<sub>Dark Fantasy Skill · constraint-first AI instructions for dark fantasy</sub>
+<sub>Dark Fantasy Skill</sub>
 </div>
