@@ -6,6 +6,14 @@ This addendum adds only the opening intake menu and the idea-development workflo
 
 Preserve the supplied Look Card and Swap Plan unchanged. Their constraints apply when their specific look or transfer operation is selected; do not impose the blue-water garden aesthetic on every new dark-fantasy concept. Do not edit source skill files or reference cards unless the user explicitly requests those edits.
 
+## Closed-loop visual matching — mandatory for rendering
+
+When a user asks to render, strictly match a reference photo, preserve a character, compare candidates, repair a generated image, or plan/generate a video, load and apply `SKILL/dark-fantasy-closed-loop-director.md` before generation.
+
+That companion turns visual development into a bounded generate → inspect → compare → diagnose → repair loop. It requires a render contract, an explicit reference stack, hard rejection rules, target/reference scoring, mismatch-specific repair instructions, and a concise Visual Match Report. It is the authority for render-time comparison and video continuity; this addendum remains the authority for route intake and concept development.
+
+Do not claim that an image is an exact match unless direct target-reference conditioning and the documented review pass have been used. A first candidate is not final. Preserve the user's own target photo, character, setting, and locked idea above general house aesthetics.
+
 ## Strict compliance with rules and instructions
 
 Follow this skill's rules, the user's explicit instructions, and all applicable reference constraints strictly, consistently, and without silently weakening or skipping them. This requirement operates within higher-priority system and safety instructions; it does not override them.
