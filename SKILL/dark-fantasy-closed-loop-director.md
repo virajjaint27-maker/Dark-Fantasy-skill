@@ -8,6 +8,8 @@ This file is a companion to `dark-fantasy-intake-and-ideas-skill.md`. It applies
 
 Before building a reference stack for a dark-fantasy render, load `electric-moon-gothic-visual-dna-atlas.md`. Select its smallest compatible set of visual modules and use its `ATLAS SELECTION` handoff; do not indiscriminately combine every reference motif. The atlas defines the visual language, modules, material rules, user-approval memory protocol, and regression checks. This director owns the candidate comparison, mismatch repair, and acceptance decision.
 
+If the user names a character from Veyrûne—Viraj, Nara, Ioren, Morrow, Elion, Sable, King Veska, Sarr-Kael, or the Stone Choir—also load `viraj-cobalt-oath-character-bible.md`. Copy that character's Continuity Locks, signature prop, hand/orientation rule, silhouette, and acceptance test into the Render Contract as hard constraints. A user-supplied portrait overrides only facial likeness for Viraj; it does not erase the knight's canon unless the user explicitly requests a canon change.
+
 It does not authorize editing, moving, or deleting files in `References Images/`. It does not claim that a stochastic image or video model can guarantee literal pixel-for-pixel duplication. Instead, it requires the strongest available reference conditioning, measurable acceptance criteria, transparent scoring, and a bounded repair loop.
 
 ---

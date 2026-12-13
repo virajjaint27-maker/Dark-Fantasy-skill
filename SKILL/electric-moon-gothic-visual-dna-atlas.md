@@ -229,6 +229,12 @@ rejection_record:
 - Do not make one approved lighting choice mandatory for every future story; store it by world/scene role.
 - When a new user reference conflicts with a Keeper Record, ask which source is canonical instead of averaging them.
 
+### 6.4 Veyrûne canon cast integration
+
+If the user names **Viraj**, Nara, Ioren, Morrow, Elion, Sable, King Veska, Sarr-Kael, or the Stone Choir, load `viraj-cobalt-oath-character-bible.md` before compiling the prompt. Copy the named character's Continuity Locks and signature prop/hand rules into the Render Contract. The bible’s character and location facts are user-approved world canon—not optional style suggestions.
+
+If the user wants Viraj to resemble them personally, their supplied portrait controls facial likeness. Keep the fictional knight’s costume, silhouette, right-hand oathblade rule, and world role unless the user explicitly changes canon. Do not infer the user’s real appearance from their name.
+
 ---
 
 ## 7. Exactness escalation ladder

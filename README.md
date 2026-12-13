@@ -32,6 +32,7 @@ The repository holds a skill and one complete worked example of how it handles a
 |---|---|
 | 📄 [`SKILL/dark-fantasy-intake-and-ideas-skill.md`](SKILL/dark-fantasy-intake-and-ideas-skill.md) | The skill: intake menu and three routes for developing concepts |
 | 🧬 [`SKILL/electric-moon-gothic-visual-dna-atlas.md`](SKILL/electric-moon-gothic-visual-dna-atlas.md) | The reference-trained visual language: compatible style modules, staging, light/material rules, user-approved keeper records, and regression checks |
+| ⚔️ [`SKILL/viraj-cobalt-oath-character-bible.md`](SKILL/viraj-cobalt-oath-character-bible.md) | Veyrûne canon: Viraj’s knight sheet, eight supporting/original characters, relationship rules, locations, scene starters, and continuity locks |
 | 🧭 [`SKILL/dark-fantasy-closed-loop-director.md`](SKILL/dark-fantasy-closed-loop-director.md) | The strict render director: target-photo locks, reference stacks, candidate audits, mismatch repair, and video continuity |
 | 🃏 [`SKILL/2026-12-13_blue-water-garden_01.md`](SKILL/2026-12-13_blue-water-garden_01.md) | A Look Card: one dark-fantasy look, measured, with its invariants |
 | 🔄 [`SKILL/2026-12-13_blue-water-garden_01_swap.md`](SKILL/2026-12-13_blue-water-garden_01_swap.md) | A Swap Plan: how to put a new subject into that look |
@@ -122,6 +123,14 @@ Every generated option now includes an immutable **Exact Prompt Receipt**: the v
 The default acceptance bar is a weighted 90/100, with target/reference and visual-profile thresholds set in the render contract. The loop is intentionally bounded to five repair rounds; if the available generator cannot reach the requested fidelity, the skill reports the unresolved mismatch and requests the exact missing control (for example, a clearer character reference or pose image) rather than falsely claiming perfection.
 
 The atlas further separates the reference set into an Electric Moon Gothic core—cobalt nocturne, ritual crimson, wet relic materials, thresholds, monumental witnesses, sacred ruins, and silent ritual—from deliberately optional green/gold, magenta, psychedelic, low-poly, and cosmic-horror modes. It stores only **user-approved** results as Keeper Records and turns rejections into precise repair lessons, so one rejected image never becomes accidental training material for your world.
+
+## ⚔️ Veyrûne: a character-first original world
+
+The skill now includes an original, ready-to-render dark-fantasy cast in **Veyrûne: The Cobalt Veil**. Its lead is **Viraj, Knight of the Cobalt Oath**: a deliberate, black-armored oath knight with a hornless helm, a single right-hand oathblade, a narrow crimson cloak lining, and cobalt light grounded in water, stone, or sky.
+
+The supporting cast—Nara Vey, Ioren Thornwake, Morrow Fen, Elion Rook, Sable Meridian, King Veska, Sarr-Kael, and the Stone Choir—has its own character sheet, silhouette, prop orientation, continuity locks, story role, rejection conditions, and reusable identity prompt core. When you name one of them, the skill loads that character’s sheet before creating an image or video; it cannot silently replace them with generic fantasy equivalents.
+
+Viraj remains a fictional character until you supply a portrait. If you want the knight to resemble you, your supplied photo controls facial likeness while the approved knight costume and world continuity stay locked.
 
 ## 🚀 Quick start
 
@@ -371,6 +380,19 @@ and occupancy, then give me the relight brief. Do not render yet.
 Render concept 2.
 ```
 
+⚔️ **A Veyrûne character scene**
+
+```text
+Use SKILL/viraj-cobalt-oath-character-bible.md, the Electric Moon Gothic Visual
+DNA Atlas, and the Closed-Loop Visual Match Director. WORLD_EXPANSION mode.
+Create SC-02: Nara holds her crimson door-key over black water while Viraj watches
+from the lower-left shore. The red door must first appear only in the water
+reflection. Preserve Viraj’s right-hand oathblade, hornless black helm, wet
+black oathplate, and narrow crimson inner cloak hem. Preserve Nara’s left-hand
+key, veil-coat, and narrow doorway language. Generate a master keyframe, verify
+both character sheets, then give the exact Prompt Receipt for every option.
+```
+
 🔁 **A strict reference-locked render**
 
 ```text
@@ -409,6 +431,7 @@ Dark-Fantasy-skill/
 ├── SKILL/
 │   ├── dark-fantasy-intake-and-ideas-skill.md   Skill addendum: intake and routes
 │   ├── electric-moon-gothic-visual-dna-atlas.md Reference-trained visual DNA and approval-gated memory
+│   ├── viraj-cobalt-oath-character-bible.md     Veyrûne original cast and continuity sheets
 │   ├── dark-fantasy-closed-loop-director.md     Strict visual-match and video-continuity director
 │   ├── 2026-12-13_blue-water-garden_01.md       Look Card (reavm 1.0)
 │   └── 2026-12-13_blue-water-garden_01_swap.md  Swap Plan (reavm_swap 1.0)
