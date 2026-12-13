@@ -6,6 +6,8 @@
 
 This file is a companion to `dark-fantasy-intake-and-ideas-skill.md`. It applies whenever the user asks for a render, a strict reference match, a character transfer, an image-to-video plan, or a generated result that must resemble a supplied photo and the repository reference set.
 
+Before building a reference stack for a dark-fantasy render, load `electric-moon-gothic-visual-dna-atlas.md`. Select its smallest compatible set of visual modules and use its `ATLAS SELECTION` handoff; do not indiscriminately combine every reference motif. The atlas defines the visual language, modules, material rules, user-approval memory protocol, and regression checks. This director owns the candidate comparison, mismatch repair, and acceptance decision.
+
 It does not authorize editing, moving, or deleting files in `References Images/`. It does not claim that a stochastic image or video model can guarantee literal pixel-for-pixel duplication. Instead, it requires the strongest available reference conditioning, measurable acceptance criteria, transparent scoring, and a bounded repair loop.
 
 ---
@@ -201,12 +203,51 @@ Start with 2–4 controlled candidates only when variations are useful. Vary one
 
 For every candidate, retain:
 - prompt/version ID;
+- exact prompt receipt, captured before the generation call;
 - reference stack;
 - seed or reproducibility setting when available;
 - generated image;
 - first-pass scorecard;
 - list of failures;
 - repair instruction.
+
+### 4.4 Prompt provenance — mandatory for every generated image
+
+Every image or video shot must be delivered with the **exact user-facing generation request that was sent to the renderer**. Capture it before the generation call; never reconstruct, shorten, beautify, or paraphrase it afterward.
+
+Create one immutable **Prompt Receipt** per candidate. A candidate is not complete until its receipt is available to the user.
+
+```yaml
+prompt_receipt:
+  candidate_id: [unique version]
+  status: generated | selected | rejected | accepted
+  prompt_sent_verbatim: |-
+    [the exact positive prompt submitted to the generation tool]
+  negative_prompt_sent_verbatim: |-
+    [the exact negative prompt submitted, or "not supported by this renderer"]
+  input_images_sent:
+    - [exact target / character / reference path or attachment label]
+  reference_stack:
+    - [reference filename → role]
+  renderer_controls:
+    aspect_ratio: [exact submitted value or "not exposed"]
+    seed: [exact submitted value or "not exposed"]
+    model_or_mode: [exact submitted value or "not exposed"]
+    image_strength: [exact submitted value or "not exposed"]
+  repair_lineage:
+    parent_candidate: [none or candidate ID]
+    exact_repair_instruction_sent: |-
+      [the exact repair text, or "none"]
+```
+
+Rules:
+- For a single render, show its receipt alongside the image.
+- For selectable variants, keep a separate receipt for **every option**. When the user selects an option, label its receipt `selected`; do not discard the other receipts.
+- For a repair, create a new receipt containing the complete new prompt **and** the exact repair instruction. Do not claim the repair used the old prompt unchanged.
+- For a video, provide a receipt for every shot and, where separate frames are generated, every frame-generation call.
+- Preserve user-provided wording exactly inside `prompt_sent_verbatim`; do not silently sanitize it into a different creative brief.
+- Do not invent seed, model, hidden optimizer text, or settings that the renderer does not expose. Mark unavailable fields `not exposed`.
+- The receipt must contain the complete prompt submitted by the skill. It cannot reveal hidden system instructions or undocumented internal transformations performed by a third-party image model; state that limitation plainly if applicable.
 
 ---
 
@@ -335,7 +376,6 @@ Reject or repair any shot that introduces:
 
 For a final still or video recommendation, report the result with this compact proof of work:
 
-```markdown
 ## Visual Match Report
 - Mode: [mode]
 - Active target + references: [filenames and roles]
@@ -345,9 +385,15 @@ For a final still or video recommendation, report the result with this compact p
 - Hard constraints: PASS / FAIL
 - What was repaired: [short list]
 - Remaining limitation: [only if one exists]
+
+## Exact Prompt Receipt
+
+```yaml
+[the complete immutable Prompt Receipt for this candidate, including
+prompt_sent_verbatim and negative_prompt_sent_verbatim]
 ```
 
-When a render was not accepted, say so directly. Provide the mismatch register and the next targeted repair rather than presenting it as final.
+When a render was not accepted, say so directly. Provide the mismatch register, its Prompt Receipt, and the next targeted repair rather than presenting it as final.
 
 ---
 
@@ -372,4 +418,6 @@ Once the essentials exist, build the Render Contract, generate candidates, compa
 - Never train on or reproduce social UI, logos, creator marks, or watermarks as style.
 - Never call a text-only prompt “exact image matching.”
 - Never hide failed comparison rounds or invent numeric similarity evidence.
+- Never show a shortened prompt summary in place of the exact `prompt_sent_verbatim` receipt.
+- Never omit a Prompt Receipt after generating, presenting, selecting, rejecting, accepting, or repairing an image.
 - Never promise unbounded generation until “perfect.” Use the documented acceptance bar and bounded repair loop.
