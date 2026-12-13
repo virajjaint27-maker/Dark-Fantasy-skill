@@ -6,6 +6,8 @@
 
 This file is a companion to `dark-fantasy-intake-and-ideas-skill.md`. It applies whenever the user asks for a render, a strict reference match, a character transfer, an image-to-video plan, or a generated result that must resemble a supplied photo and the repository reference set.
 
+Before building a reference stack for a dark-fantasy render, load `electric-moon-gothic-visual-dna-atlas.md`. Select its smallest compatible set of visual modules and use its `ATLAS SELECTION` handoff; do not indiscriminately combine every reference motif. The atlas defines the visual language, modules, material rules, user-approval memory protocol, and regression checks. This director owns the candidate comparison, mismatch repair, and acceptance decision.
+
 It does not authorize editing, moving, or deleting files in `References Images/`. It does not claim that a stochastic image or video model can guarantee literal pixel-for-pixel duplication. Instead, it requires the strongest available reference conditioning, measurable acceptance criteria, transparent scoring, and a bounded repair loop.
 
 ---

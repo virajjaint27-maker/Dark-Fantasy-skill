@@ -31,6 +31,7 @@ The repository holds a skill and one complete worked example of how it handles a
 | File | What it holds |
 |---|---|
 | 📄 [`SKILL/dark-fantasy-intake-and-ideas-skill.md`](SKILL/dark-fantasy-intake-and-ideas-skill.md) | The skill: intake menu and three routes for developing concepts |
+| 🧬 [`SKILL/electric-moon-gothic-visual-dna-atlas.md`](SKILL/electric-moon-gothic-visual-dna-atlas.md) | The reference-trained visual language: compatible style modules, staging, light/material rules, user-approved keeper records, and regression checks |
 | 🧭 [`SKILL/dark-fantasy-closed-loop-director.md`](SKILL/dark-fantasy-closed-loop-director.md) | The strict render director: target-photo locks, reference stacks, candidate audits, mismatch repair, and video continuity |
 | 🃏 [`SKILL/2026-12-13_blue-water-garden_01.md`](SKILL/2026-12-13_blue-water-garden_01.md) | A Look Card: one dark-fantasy look, measured, with its invariants |
 | 🔄 [`SKILL/2026-12-13_blue-water-garden_01_swap.md`](SKILL/2026-12-13_blue-water-garden_01_swap.md) | A Swap Plan: how to put a new subject into that look |
@@ -94,7 +95,7 @@ flowchart LR
 
 ## 🔁 Strict visual-match render loop
 
-When you request a render or video, the companion **Closed-Loop Visual Match Director** is mandatory. It treats the first image as a candidate—not a final—and runs a disciplined cycle:
+When you request a render or video, two companion files are mandatory: the **Electric Moon Gothic Visual DNA Atlas** selects the correct visual language for your idea, and the **Closed-Loop Visual Match Director** audits the result. The atlas treats the references as compatible modules—not a bag of random fantasy decorations—so your concept remains yours. The director treats the first image as a candidate—not a final—and runs a disciplined cycle:
 
 ```text
 Lock your character / scene / exclusions
@@ -117,6 +118,8 @@ The director separates **Faithful Transfer** (your photo's character, compositio
 It audits user locks, character/prop identity, environment geometry, composition, lighting/palette/materials, atmosphere, technical cleanliness, and—where applicable—cross-shot video continuity. A candidate with text, a watermark, UI, anatomy defects, a wrong aspect ratio, or an explicit-lock failure is rejected even if it looks beautiful.
 
 The default acceptance bar is a weighted 90/100, with target/reference and visual-profile thresholds set in the render contract. The loop is intentionally bounded to five repair rounds; if the available generator cannot reach the requested fidelity, the skill reports the unresolved mismatch and requests the exact missing control (for example, a clearer character reference or pose image) rather than falsely claiming perfection.
+
+The atlas further separates the reference set into an Electric Moon Gothic core—cobalt nocturne, ritual crimson, wet relic materials, thresholds, monumental witnesses, sacred ruins, and silent ritual—from deliberately optional green/gold, magenta, psychedelic, low-poly, and cosmic-horror modes. It stores only **user-approved** results as Keeper Records and turns rejections into precise repair lessons, so one rejected image never becomes accidental training material for your world.
 
 ## 🚀 Quick start
 
@@ -369,7 +372,8 @@ Render concept 2.
 🔁 **A strict reference-locked render**
 
 ```text
-Use SKILL/dark-fantasy-closed-loop-director.md.
+Use SKILL/electric-moon-gothic-visual-dna-atlas.md first, then
+SKILL/dark-fantasy-closed-loop-director.md.
 Mode: FAITHFUL_TRANSFER.
 My attached photo is the authority for my character, pose, camera, and environment.
 Use 37-knight-seated-by-waterfall.png for wet armour and blue waterfall light,
@@ -383,8 +387,9 @@ Match Report. Never add readable text, logos, watermarks, or social-media UI.
 🎬 **A reference-controlled video**
 
 ```text
-Use the Closed-Loop Visual Match Director in VIDEO_CONTINUITY mode.
-First verify a master portrait keyframe of my character. Then make a five-shot,
+Use the Electric Moon Gothic Visual DNA Atlas to choose compatible modules, then
+use the Closed-Loop Visual Match Director in VIDEO_CONTINUITY mode. First verify
+a master portrait keyframe of my character. Then make a five-shot,
 15-second vertical video plan. Keep my character's face, armour, prop hand,
 portal location, blue key direction, red accent, and world geography continuous.
 Audit the start, middle, and end frame of every shot before accepting the sequence.
@@ -398,6 +403,7 @@ Dark-Fantasy-skill/
 ├── docs/images/hero-banner.png                  README banner
 ├── SKILL/
 │   ├── dark-fantasy-intake-and-ideas-skill.md   Skill addendum: intake and routes
+│   ├── electric-moon-gothic-visual-dna-atlas.md Reference-trained visual DNA and approval-gated memory
 │   ├── dark-fantasy-closed-loop-director.md     Strict visual-match and video-continuity director
 │   ├── 2026-12-13_blue-water-garden_01.md       Look Card (reavm 1.0)
 │   └── 2026-12-13_blue-water-garden_01_swap.md  Swap Plan (reavm_swap 1.0)
