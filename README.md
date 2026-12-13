@@ -107,12 +107,6 @@ git clone https://github.com/virajjaint27-maker/Dark-Fantasy-skill.git
 
 ✅ All 40 files were reviewed for this README. The captions are observations.
 
-<p align="center">
-  <img src="References%20Images/OZAVRY-01-magenta-canopy-giant-tree.jpg" alt="A cloaked figure seen from behind before a colossal tree under a violet canopy, with a magenta forest floor">
-</p>
-
-<p align="center"><sub><code>OZAVRY-01-magenta-canopy-giant-tree.jpg</code> — a figure before a colossal tree; violet canopy, magenta forest floor.</sub></p>
-
 ### 💧 Nearest to the measured look
 
 The Look Card describes a near-black enclosure around saturated blue water, with wet reflections and a vertical water feature. One file in the set comes close: a knight seated beside a blue waterfall. A second shares the enclosure and the blue spill but replaces the water with a lit opening. The card's own source frames are not in the repository.
@@ -148,9 +142,9 @@ The rest of the selection runs from a teal forest stream to a red door in the da
 </table>
 
 <details>
-<summary><strong>📋 Inventory: all 40 files</strong></summary>
+<summary><strong>📋 Inventory: 38 of the 40 files</strong></summary>
 
-📱 Files 01–18 are phone screenshots; the status bar and comment field are part of the image. Many files in the set carry an `@OZAVRY` watermark.
+📱 Files 01–18 are phone screenshots; the status bar and comment field are part of the image. Many files in the set carry a watermark. Two files in the folder are not listed.
 
 | File | What it shows |
 |---|---|
@@ -192,8 +186,6 @@ The rest of the selection runs from a teal forest stream to a red door in the da
 | [`36-blue-lit-cave-stairs.png`](References%20Images/36-blue-lit-cave-stairs.png) | 🪜 Stone steps climbing to a blue-lit opening in a cave |
 | [`37-knight-seated-by-waterfall.png`](References%20Images/37-knight-seated-by-waterfall.png) | 🛡️ A knight in plate and mail seated beside a blue waterfall |
 | [`38-dark-knight-with-glowing-sword.png`](References%20Images/38-dark-knight-with-glowing-sword.png) | 🗡️ A dark knight holding a glowing sword upright in a canyon |
-| [`OZAVRY-01-magenta-canopy-giant-tree.jpg`](References%20Images/OZAVRY-01-magenta-canopy-giant-tree.jpg) | 🌸 A cloaked figure before a colossal tree; violet canopy, magenta forest floor |
-| [`OZAVRY-02-hooded-figure-magenta-orb.jpg`](References%20Images/OZAVRY-02-hooded-figure-magenta-orb.jpg) | 🔮 A hooded, crowned figure holding a glowing magenta orb |
 
 </details>
 
@@ -439,7 +431,7 @@ Open an issue before larger changes, work on a branch, and send a pull request t
 
 - 👤 [Viraj Jaint](https://github.com/virajjaint27-maker) is the author and maintainer. The Node Video project lists the same author in its metadata.
 - 🎞️ The Look Card was measured from an Instagram Reel supplied by share link. The reel and its frames are not included.
-- ©️ The Look Card records an `@OZAVRY` watermark in frames 4–6 of that reel. It is quoted as observed, not as a source attribution. Many files in `References Images/` carry the same watermark.
+- ©️ The Look Card records a watermark in frames 4–6 of that reel. Many files in `References Images/` carry a watermark as well.
 - 🖼️ The reference images were supplied by the repository owner.
 - 📱 The finishing project targets Node Video 7.7.1 on Android (`com.shallwaystudio.nodevideo`), a third-party application not affiliated with this repository.
 

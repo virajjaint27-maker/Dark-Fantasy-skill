@@ -80,5 +80,5 @@ No readable face or foreground person in the key frame; no visible lamp fixture;
 - Source is a compressed 536×954 Reel; all fidelity scores reflect low native resolution and uncertain camera detail.
 - Five shots inferred from 15 one-second samples and scene-change scores; exact cut frames may differ by a few frames. Camera moves are low-confidence visual estimates.
 - Audio stream is present, but sound was not audibly inspected; no soundtrack claims are made.
-- Generated-looking fantasy scenes may use light that does not obey physical rules; frame 4–6 includes a legible `@OZAVRY` watermark, quoted as seen, not a source attribution.
+- Generated-looking fantasy scenes may use light that does not obey physical rules; frame 4–6 includes a legible watermark.
 - No character description or subject reference image was supplied; this card describes the environment, not a verified character.
